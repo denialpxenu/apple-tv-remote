@@ -7,13 +7,16 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -155,6 +158,7 @@ fun RemoteScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(SlateBg)
+                    .statusBarsPadding()
                     .padding(horizontal = 16.dp, vertical = 12.dp),
             ) {
                 Row(
@@ -339,6 +343,7 @@ fun RemoteScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .navigationBarsPadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -791,6 +796,7 @@ private fun RemotePillButton(
         enabled = enabled,
         modifier = modifier.height(54.dp),
         shape = RoundedCornerShape(14.dp),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
         colors = ButtonDefaults.filledTonalButtonColors(
             containerColor = if (highlighted) IndigoAccent else SlateSurface,
             contentColor = if (highlighted) Color.White else TextPrimary,
